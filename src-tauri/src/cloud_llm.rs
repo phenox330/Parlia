@@ -11,7 +11,7 @@ const MAX_TOKENS: u32 = 2048;
 /// outputs; a 60 s ceiling is defensive against hanging sockets.
 const REQUEST_TIMEOUT: Duration = Duration::from_secs(60);
 
-/// Parlia Cloud proxy — relays to Groq with a shared Bearer token embedded
+/// Parlia Cloud proxy — relays to Scaleway (Paris) with a shared Bearer token embedded
 /// in the binary. Extractable from a decompiled app; rotate aggressively and
 /// move to per-user auth before the user base gets large enough to attract
 /// abuse.
@@ -148,7 +148,7 @@ struct ParliaCloudError {
     error: Option<String>,
 }
 
-/// Call the Parlia Cloud proxy. Fast path (<500 ms p50 via Groq) with zero
+/// Call the Parlia Cloud proxy. Runs on Scaleway in Paris with zero
 /// user config — the shared token is embedded in the binary for tranche 1.
 pub async fn generate_parlia_cloud(system_prompt: &str, user_text: &str) -> Result<String> {
     let client = reqwest::Client::builder()

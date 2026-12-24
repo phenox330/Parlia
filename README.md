@@ -38,7 +38,7 @@ We don't ask you to trust us — here's exactly what touches the network and whe
 |---|---|---|
 | **Microphone audio** | On-device (Silero VAD + Whisper / Parakeet) | **Nothing.** Audio is never uploaded. |
 | **Transcribed text** | On-device | **Nothing**, unless you use voice commands (below). |
-| **Voice commands → Parlia Cloud** (default, optional) | Vercel Edge → Groq (US) | The transcribed text. No audio, no logs of content beyond Groq's standard inference logs. Rate-limited; switchable. |
+| **Voice commands → Parlia Cloud** (default, optional) | Vercel function in Paris → Scaleway (Mistral Small 3.2, Paris) | The transcribed text and the command's prompt. No audio. Not stored, except by Scaleway for up to two weeks after a technical error or suspicious activity. Rate-limited by IP; switchable. |
 | **Voice commands → Anthropic** (your API key) | api.anthropic.com | The transcribed text, under your Anthropic account. |
 | **Voice commands → Custom / Ollama** | The endpoint you configure | The transcribed text. With Ollama running on `localhost`, nothing leaves your machine. |
 | **Voice commands → Local llama.cpp** | On-device | **Nothing.** Fully offline. |

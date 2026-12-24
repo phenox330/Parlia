@@ -815,7 +815,7 @@ export type BindingResponse = { success: boolean; binding: ShortcutBinding | nul
 export type ClipboardHandling = "dont_modify" | "copy_to_clipboard"
 export type CommandsLlmProvider = 
 /**
- * Parlia Cloud — hosted proxy that relays to Groq (Llama 3.1 8B Instant)
+ * Parlia Cloud — hosted proxy that relays to Scaleway (Mistral Small 3.2, Paris)
  * with a hardcoded shared Bearer token. Zero config for the user.
  * Replace the shared-token auth with magic-link user auth before scaling.
  */

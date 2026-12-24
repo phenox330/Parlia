@@ -264,7 +264,7 @@ pub struct VoiceCommand {
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, Type, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
 pub enum CommandsLlmProvider {
-    /// Parlia Cloud — hosted proxy that relays to Groq (Llama 3.1 8B Instant)
+    /// Parlia Cloud — hosted proxy that relays to Scaleway (Mistral Small 3.2, Paris)
     /// with a hardcoded shared Bearer token. Zero config for the user.
     /// Replace the shared-token auth with magic-link user auth before scaling.
     Parlia,

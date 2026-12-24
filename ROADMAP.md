@@ -6,8 +6,8 @@ Last updated: 2026-04-24 (v0.7.13 shipped — forced dark theme + cleaner onboar
 
 Speech-to-text Mac app with AI-powered custom commands (e.g. dictate
 "Email …" → get a formatted email). Forked from Handy/Voixy, rebranded.
-Default provider is now Parlia Cloud — a hosted Vercel Edge proxy that
-relays to Groq Llama 3.1 8B Instant with sub-second latency, no user
+Default provider is now Parlia Cloud — a hosted Vercel proxy, pinned to
+Paris, that relays to Mistral Small 3.2 on Scaleway (Paris), no user
 config required. Users can still opt into Anthropic (BYO key),
 OpenAI-compatible endpoints (Ollama/Groq/OpenRouter), or local llama.cpp.
 Proxy is gated by a shared Bearer token embedded in the binary, throttled
@@ -23,8 +23,8 @@ land in Tranche 2.
   Anthropic (BYO key), OpenAI-compatible (Ollama/Groq/OpenRouter/etc.)
 - **Local LLM** — kept as opt-in, still crashes on macOS aarch64
   (llama.cpp vsnprintf bug, not fixable from Rust)
-- **Parlia Cloud backend** — Vercel Edge route at
-  `www.parlia.fr/api/v1/commands` relays to Groq Llama 3.1 8B Instant;
+- **Parlia Cloud backend** — Vercel function (Paris) at
+  `www.parlia.fr/api/v1/commands` relays to Mistral Small 3.2 on Scaleway;
   Upstash Redis per-IP rate limit (20 req/min/IP); health endpoint at
   `/api/v1/health` gated by the shared token
 - **Distribution** — v0.7.12 signed + notarized on GitHub Releases;
